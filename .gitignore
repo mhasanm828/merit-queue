@@ -1,0 +1,5 @@
+# Real config (admin password + Telegram credentials) — never commit.
+config.php
+# Live user data — never commit.
+data/requests.json
+data/trash.json
