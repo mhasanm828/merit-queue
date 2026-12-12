@@ -847,18 +847,20 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
     var suffix = el.getAttribute('data-suffix') || '';
     if (reduced) { el.textContent = bnNum(target, suffix); return; }
     var start = null, dur = 1200;
+    var from = Math.max(0, target - 10); /* count only the last 10: 727→737 */
     function frame(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = bnNum(Math.round(target * eased), suffix);
+      el.textContent = bnNum(Math.round(from + (target - from) * eased), suffix);
       if (p < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
   if ('IntersectionObserver' in window && !reduced) {
     counters.forEach(function (el) {
-      el.textContent = bnNum(0, el.getAttribute('data-suffix') || '');
+      var t = parseInt(el.getAttribute('data-count'), 10) || 0;
+      el.textContent = bnNum(Math.max(0, t - 10), el.getAttribute('data-suffix') || '');
     });
     var cObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
