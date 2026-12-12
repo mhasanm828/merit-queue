@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Digits only: Bengali ১ is unreadable in Anek Bangla, so numerals render in Hind Siliguri. All other text unchanged. */
+@font-face{font-family:"Anek Bangla";font-weight:500 800;font-display:swap;src:url(https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_4uE.ttf) format("truetype");unicode-range:U+09E6-09EF,U+0030-0039}
+.stat-num,.stat b,.sl,.qtime,.exam-card .yr,.strip-n,.step-n,footer .visits{font-family:"Hind Siliguri",sans-serif}
+.stat-num,.sl,.exam-card .yr,.strip-n,.step-n{font-weight:700}
 :root{
   --navy:#0a1f3d; --navy2:#102c54; --navy3:#07162e;
   --gold:#d4af37; --gold2:#b8912a; --gold-soft:#f3e2a7;
