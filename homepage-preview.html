@@ -321,6 +321,16 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--
 .form-note.show{display:block}
 .form-note a{font-weight:800;color:var(--navy)}
 
+/* statistics */
+.stats{margin:0 0 26px}
+.stats h2{margin:0 0 12px;text-align:center;font-size:1.25rem;color:var(--navy)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 4px 12px rgba(10,31,61,.05)}
+.stat-num{display:block;font-family:"Anek Bangla",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.1;color:var(--navy)}
+.stat-label{display:block;margin-top:3px;font-size:.9rem;font-weight:700;color:var(--muted)}
+.stat-done .stat-num{color:var(--green)}
+.stat-working .stat-num{color:var(--amber)}
+
 /* queue */
 .queue-meta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600;margin:0 2px 12px}
 .queue{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -441,7 +451,15 @@ footer nav a:hover{background:rgba(212,175,55,.15)}
 
   <p class="free-line">এই সেবা সম্পূর্ণ ফ্রি ❤️ তবে সাপোর্ট পেলে আরও ভালোভাবে চালিয়ে যেতে পারবো।</p>
 
-
+  <!-- STATISTICS (real site: figures come from stats.php) -->
+  <section class="stats" aria-labelledby="stats-h">
+    <h2 id="stats-h">📊 পরিসংখ্যান</h2>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-num">৭৩৭</span><span class="stat-label">মোট আবেদন</span></div>
+      <div class="stat-card stat-done"><span class="stat-num">৭২০</span><span class="stat-label">সম্পন্ন</span></div>
+      <div class="stat-card stat-working"><span class="stat-num">১৬</span><span class="stat-label">কাজ চলছে</span></div>
+    </div>
+  </section>
 
   <!-- PDF SEARCH -->
   <section id="pdf-search" aria-labelledby="pdf-h">
