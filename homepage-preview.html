@@ -765,7 +765,7 @@ section[id],form[id]{scroll-margin-top:248px}
     </nav>
     <span class="demo-tag">Design A — ডেমো (নমুনা তথ্য)</span>
     <!-- Demo number only. On the real site, count visits per day (Asia/Dhaka) server-side and show today's total here. -->
-    <div class="visits">আজকের ভিজিট: ১,২৩৪ বার</div>
+    <div class="visits">আজকের ভিজিট: ১,২৩৪ বার · মোট ভিজিট: ১২,৩৪৫ বার</div>
   </footer>
 
 </div>
@@ -1042,6 +1042,19 @@ function f(){ticking=false;var top=st.getBoundingClientRect().top;
   if(!st.classList.contains('stuck')&&top<=53)st.classList.add('stuck');
   else if(st.classList.contains('stuck')&&top>64)st.classList.remove('stuck');}
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(f);}},{passive:true});f();})();
+</script>
+
+<div class="modal" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-h">
+  <div class="modal-card">
+    <div class="modal-heart" aria-hidden="true">🎓</div>
+    <h3 id="welcome-h">কিভাবে কাজ করে?</h3>
+    <p style="text-align:left">১) রেজিস্ট্রেশন নম্বর দিয়ে PDF খুঁজুন — থাকলে সাথে সাথে ডাউনলোড করুন।<br>২) না থাকলে নতুন অনুরোধ করুন।<br>৩) তৈরি হলে এখান থেকেই ডাউনলোড করতে পারবেন। সাপোর্ট করলে ১০ মিনিটে অগ্রাধিকার পাবেন ❤️</p>
+    <button class="btn" id="welcome-close" type="button">বুঝেছি, শুরু করি</button>
+  </div>
+</div>
+<script>
+(function(){try{if(!localStorage.getItem('mq_welcomed')){var m=document.getElementById('welcome-modal');m.classList.add('open');
+document.getElementById('welcome-close').addEventListener('click',function(){m.classList.remove('open');localStorage.setItem('mq_welcomed','1');});}}catch(e){}})();
 </script>
 </body>
 </html>
