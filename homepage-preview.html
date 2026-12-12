@@ -439,25 +439,15 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 .sticky-bar .sb-title{font-weight:800;font-size:1.02rem;line-height:1.25;flex:1;min-width:0}
 .sticky-bar .sb-title small{display:block;font-weight:600;font-size:.72rem;color:#d8c27a}
 .sticky-bar .sb-support{flex:0 0 auto;background:#d4af37;color:#0F2949;font-weight:800;font-size:.85rem;text-decoration:none;padding:8px 12px;border-radius:10px}
-/* sticky stack: compact state animates smoothly, no height jump */
-.sticky-stack{position:sticky;top:52px;z-index:40;background:var(--cream);padding-top:0;padding-bottom:2px;
-  box-shadow:0 0 0 rgba(10,31,61,0);transition:padding-top .35s ease,box-shadow .35s ease}
-.sticky-stack .notice{transition:margin-top .35s ease}
-.sticky-stack .stats{transition:margin-top .35s ease}
-.sticky-stack .stat{transition:padding .35s ease}
-.sticky-stack .stat-num{transition:font-size .35s ease}
-.sticky-stack .live-note{max-height:40px;overflow:hidden;opacity:1;
-  transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
-.sticky-stack.stuck{padding-top:10px;box-shadow:0 8px 18px rgba(10,31,61,.14)}
-.sticky-stack.stuck .notice{margin-top:0}
-.sticky-stack.stuck .stats{margin-top:10px}
-.sticky-stack.stuck .stat{padding:5px 4px 4px}
-.sticky-stack.stuck .stat-num{font-size:18px}
-.sticky-stack.stuck .live-note{max-height:0;opacity:0;margin-top:0;margin-bottom:0}
+/* sticky stack: NO compact resizing — identical size/padding/font stuck or not,
+   live-note always stays; only shadow appears, so height never changes = no jump.
+   padding-top is a constant 10px (gap above notice) in both states. */
+.sticky-stack{position:sticky;top:52px;z-index:40;background:var(--cream);padding-top:10px;padding-bottom:2px;
+  box-shadow:0 0 0 rgba(10,31,61,0);transition:box-shadow .35s ease}
+.sticky-stack.stuck{box-shadow:0 8px 18px rgba(10,31,61,.14)}
 section[id],form[id]{scroll-margin-top:248px}
 @media(prefers-reduced-motion:reduce){
-  .sticky-stack,.sticky-stack .notice,.sticky-stack .stats,.sticky-stack .stat,
-  .sticky-stack .stat-num,.sticky-stack .live-note{transition:none}
+  .sticky-stack{transition:none}
 }
 
 /* ---------- DESKTOP (min-width:900px) ---------- */
@@ -493,7 +483,6 @@ section[id],form[id]{scroll-margin-top:248px}
   .stat{padding:16px 8px 14px}
   .stat-num{font-size:34px}
   .stat-label{font-size:15px}
-  .sticky-stack.stuck .stat-num{font-size:20px}
 
   /* queue two columns */
   .queue{grid-template-columns:1fr 1fr;gap:12px}
