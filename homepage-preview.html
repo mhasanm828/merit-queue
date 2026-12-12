@@ -451,10 +451,10 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 
   <!-- STATISTICS (real site: figures come from stats.php) -->
   <section class="stats" aria-label="লাইভ পরিসংখ্যান">
-    <div class="stat"><span class="stat-num">৭৩৭</span><span class="stat-label">মোট এন্ট্রি</span></div>
-    <div class="stat"><span class="stat-num">৭২০</span><span class="stat-label">সম্পন্ন</span></div>
-    <div class="stat"><span class="stat-num">১৬</span><span class="stat-label">কাজ চলছে</span></div>
-    <div class="stat"><span class="stat-num">০</span><span class="stat-label">অপেক্ষায়</span></div>
+    <div class="stat"><span class="stat-num" data-count="737">৭৩৭</span><span class="stat-label">মোট এন্ট্রি</span></div>
+    <div class="stat"><span class="stat-num" data-count="720">৭২০</span><span class="stat-label">সম্পন্ন</span></div>
+    <div class="stat"><span class="stat-num" data-count="16">১৬</span><span class="stat-label">কাজ চলছে</span></div>
+    <div class="stat"><span class="stat-num" data-count="0">০</span><span class="stat-label">অপেক্ষায়</span></div>
   </section>
   <p class="live-note">পরিসংখ্যান প্রতি ৩০ সেকেন্ডে স্বয়ংক্রিয়ভাবে হালনাগাদ হয়।</p>
 
@@ -846,7 +846,7 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
     var target = parseInt(el.getAttribute('data-count'), 10);
     var suffix = el.getAttribute('data-suffix') || '';
     if (reduced) { el.textContent = bnNum(target, suffix); return; }
-    var start = null, dur = 1500;
+    var start = null, dur = 1200;
     function frame(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
