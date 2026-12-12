@@ -419,7 +419,7 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 .exam-select-box{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid #d9cfae;background:#fff;font:inherit;font-size:1.05rem;font-weight:600;color:var(--ink)}
 .exam-select-box:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold2)}
 
-.sticky-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;background:#0F2949;color:#fff;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sticky-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;background:#0F2949;color:#fff;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.25);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}.sticky-bar.show{transform:translateY(0);opacity:1;pointer-events:auto}
 .sticky-bar img{width:36px;height:36px;object-fit:contain;flex:0 0 auto}
 .sticky-bar .sb-title{font-weight:800;font-size:1.02rem;line-height:1.25;flex:1;min-width:0}
 .sticky-bar .sb-title small{display:block;font-weight:600;font-size:.72rem;color:#d8c27a}
@@ -896,6 +896,10 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
     });
   }
 })();
+</script>
+
+<script>
+(function(){var bar=document.querySelector('.sticky-bar'),hero=document.querySelector('header.hero');if(!bar||!hero)return;if('IntersectionObserver' in window){new IntersectionObserver(function(e){bar.classList.toggle('show',!e[0].isIntersecting);},{threshold:0}).observe(hero);}else{window.addEventListener('scroll',function(){bar.classList.toggle('show',window.scrollY>hero.offsetHeight);},{passive:true});}})();
 </script>
 </body>
 </html>
