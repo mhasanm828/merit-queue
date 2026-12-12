@@ -321,15 +321,13 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--
 .form-note.show{display:block}
 .form-note a{font-weight:800;color:var(--navy)}
 
-/* statistics */
-.stats{margin:0 0 26px}
-.stats h2{margin:0 0 12px;text-align:center;font-size:1.25rem;color:var(--navy)}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 4px 12px rgba(10,31,61,.05)}
-.stat-num{display:block;font-family:"Anek Bangla",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.1;color:var(--navy)}
-.stat-label{display:block;margin-top:3px;font-size:.9rem;font-weight:700;color:var(--muted)}
-.stat-done .stat-num{color:var(--green)}
-.stat-working .stat-num{color:var(--amber)}
+/* statistics — old site style (merit-queue-app/style.css) */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.stat{background:#FFFFFF;border:2px solid #D4AF37;border-radius:10px;text-align:center;padding:10px 4px 8px}
+.stat-num{display:block;font-size:26px;font-weight:800;color:#0F2949;line-height:1.2}
+.stat-label{font-size:13px;color:#5A6470}
+.live-note{text-align:center;font-size:13px;color:#5A6470;margin:2px 0 16px}
+@media(max-width:480px){.stat-num{font-size:22px}}
 
 /* queue */
 .queue-meta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600;margin:0 2px 12px}
@@ -453,14 +451,13 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
   <p class="free-line">এই সেবা সম্পূর্ণ ফ্রি ❤️ তবে সাপোর্ট পেলে আরও ভালোভাবে চালিয়ে যেতে পারবো।</p>
 
   <!-- STATISTICS (real site: figures come from stats.php) -->
-  <section class="stats" aria-labelledby="stats-h">
-    <h2 id="stats-h">📊 পরিসংখ্যান</h2>
-    <div class="stats-row">
-      <div class="stat-card"><span class="stat-num">৭৩৭</span><span class="stat-label">মোট আবেদন</span></div>
-      <div class="stat-card stat-done"><span class="stat-num">৭২০</span><span class="stat-label">সম্পন্ন</span></div>
-      <div class="stat-card stat-working"><span class="stat-num">১৬</span><span class="stat-label">কাজ চলছে</span></div>
-    </div>
+  <section class="stats" aria-label="লাইভ পরিসংখ্যান">
+    <div class="stat"><span class="stat-num">৭৩৭</span><span class="stat-label">মোট এন্ট্রি</span></div>
+    <div class="stat"><span class="stat-num">৭২০</span><span class="stat-label">সম্পন্ন</span></div>
+    <div class="stat"><span class="stat-num">১৬</span><span class="stat-label">কাজ চলছে</span></div>
+    <div class="stat"><span class="stat-num">০</span><span class="stat-label">অপেক্ষায়</span></div>
   </section>
+  <p class="live-note">পরিসংখ্যান প্রতি ৩০ সেকেন্ডে স্বয়ংক্রিয়ভাবে হালনাগাদ হয়।</p>
 
   <!-- PDF SEARCH -->
   <section id="pdf-search" aria-labelledby="pdf-h">
