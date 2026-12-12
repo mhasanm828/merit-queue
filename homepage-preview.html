@@ -57,9 +57,8 @@ a{color:inherit}
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
   font-size:.92rem;color:#eef3fb;
 }
-.hero-actions{display:flex;gap:10px;margin-top:20px;text-align:center;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
-.hero-actions::-webkit-scrollbar{display:none}
-.hero-actions .btn{flex:0 0 44%;scroll-snap-align:start;min-height:44px;padding:9px 10px;font-size:.95rem;border-radius:12px}
+.hero-actions{display:flex;gap:10px;margin-top:20px;text-align:center}
+.hero-actions .btn{flex:1 1 0;min-width:0;min-height:52px;padding:12px 10px;font-size:1.05rem;border-radius:14px}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
   padding:12px 14px;border-radius:14px;font-weight:700;font-size:1.05rem;
@@ -420,6 +419,21 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 .exam-select-box{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid #d9cfae;background:#fff;font:inherit;font-size:1.05rem;font-weight:600;color:var(--ink)}
 .exam-select-box:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold2)}
 
+/* exam selector: 3 small swipeable buttons, centre = selected & bigger */
+.exam-swipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px calc(50% - 26%) 12px;margin:0 -4px}
+.exam-swipe::-webkit-scrollbar{display:none}
+.exam-swipe-btn{flex:0 0 52%;scroll-snap-align:center;cursor:pointer;font-family:inherit;text-align:center;
+  border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;background:#fff;color:var(--muted);
+  transform:scale(.88);opacity:.72;transition:transform .25s ease,opacity .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.exam-swipe-btn .t{display:block;font-weight:800;font-size:.98rem;line-height:1.3;color:inherit}
+.exam-swipe-btn .d{display:block;font-weight:600;font-size:.8rem;line-height:1.35;margin-top:2px}
+.exam-swipe-btn.active{transform:scale(1.06);opacity:1;color:var(--navy);border-color:var(--gold);
+  background:linear-gradient(180deg,#fff8e0,#fdf0c4);box-shadow:0 8px 20px rgba(212,175,55,.32)}
+.exam-swipe-btn.active .t{font-size:1.08rem}
+.exam-swipe-hint{margin:0;text-align:center;color:var(--muted);font-size:.82rem;font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:900px){.exam-swipe-btn{flex-basis:44%}.exam-swipe{padding-left:calc(50% - 22%);padding-right:calc(50% - 22%)}}
+
 .sticky-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;background:#0F2949;color:#fff;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.25);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}.sticky-bar.show{transform:translateY(0);opacity:1;pointer-events:auto}
 .sticky-bar img{width:36px;height:36px;object-fit:contain;flex:0 0 auto}
 .sticky-bar .sb-title{font-weight:800;font-size:1.02rem;line-height:1.25;flex:1;min-width:0}
@@ -456,9 +470,8 @@ section[id],form[id]{scroll-margin-top:248px}
   .hero .sub{font-size:1.4rem}
   .nu-name{font-size:1.2rem}
   .regular-line{font-size:1.05rem}
-  .hero-actions{overflow:visible;scroll-snap-type:none;justify-content:center;
-    margin-left:0;margin-right:0;padding-left:0;padding-right:0;padding-bottom:0;gap:16px}
-  .hero-actions .btn{flex:0 1 230px;scroll-snap-align:none;min-height:48px;padding:10px 12px;font-size:1rem}
+  .hero-actions{justify-content:center;gap:16px}
+  .hero-actions .btn{flex:0 1 300px;min-height:56px;padding:12px 14px;font-size:1.12rem}
   .btn{font-size:1.12rem;min-height:56px}
   .btn-huge .bt b{font-size:1.18rem}
 
@@ -507,10 +520,6 @@ section[id],form[id]{scroll-margin-top:248px}
         <span class="ico" aria-hidden="true">✍️</span>
         <span class="bt"><b>নতুন অনুরোধ</b></span>
       </a>
-      <a class="btn btn-support btn-huge" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">❤️</span>
-        <span class="bt"><b>সাপোর্ট করুন</b></span>
-      </a>
     </div>
   </header>
 
@@ -537,18 +546,20 @@ section[id],form[id]{scroll-margin-top:248px}
     <div class="sec-head"><h2 id="pdf-h">রেজিস্ট্রেশন দিয়ে PDF ডাউনলোড করুন</h2></div>
     <p class="sec-sub">আপনার রেজিস্ট্রেশন নম্বরটি লিখে নিচের বাটনে চাপ দিন।</p>
     <div class="card pdf-card">
-      <select id="pdf-exam" class="exam-select-box">
-        <option value="hons-2025" selected>অনার্স ১ম বর্ষ ২০২৫</option>
-        <option value="hons-2024">অনার্স ১ম বর্ষ ২০২৪</option>
-        <option value="degree-2025">ডিগ্রি ১ম বর্ষ</option>
-      </select>
+      <div class="exam-swipe" data-exam-swipe="pdf" role="group" aria-label="পরীক্ষা বেছে নিন — ডানে-বামে সোয়াইপ করুন">
+        <button type="button" class="exam-swipe-btn active" data-exam-value="hons-2025" aria-pressed="true"><span class="t">অনার্স ১ম বর্ষ ২০২৫</span><span class="d">সাথে সাথে PDF</span></button>
+        <button type="button" class="exam-swipe-btn" data-exam-value="hons-2024" aria-pressed="false"><span class="t">অনার্স ১ম বর্ষ ২০২৪</span><span class="d">অনুরোধে তৈরি</span></button>
+        <button type="button" class="exam-swipe-btn" data-exam-value="degree-2025" aria-pressed="false"><span class="t">ডিগ্রি ১ম বর্ষ</span><span class="d">অনুরোধে তৈরি</span></button>
+      </div>
+      <p class="exam-swipe-hint">← ডানে-বামে সোয়াইপ করে পরীক্ষা বেছে নিন →</p>
+      <input type="hidden" id="pdf-exam" value="hons-2025">
       <label for="pdf-reg" style="margin-top:14px">আপনার রেজিস্ট্রেশন নম্বর লিখুন</label>
       <input id="pdf-reg" type="tel" inputmode="numeric" autocomplete="off" placeholder="যেমন: ২৩XXXXXXXXX">
       <button class="btn btn-navy" type="button" id="pdf-search-btn">🔍 খুঁজুন — PDF ডাউনলোড করুন</button>
       <p class="pdf-error" id="pdf-error" role="alert">আগে আপনার রেজিস্ট্রেশন নম্বরটি লিখুন, তারপর খুঁজুন বাটনে চাপ দিন।</p>
       <p class="hint">তালিকা তৈরি থাকলে খুঁজলেই <b>PDF ডাউনলোড</b> করতে পারবেন।</p>
       <a class="btn btn-support phase-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">❤️ সাপোর্ট করুন</a>
-      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp: 01605550828</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
+      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
     </div>
   </section>
 
@@ -559,28 +570,16 @@ section[id],form[id]{scroll-margin-top:248px}
     <p class="sec-sub">আপনার বিভাগের মেধা তালিকা এখনো তৈরি না থাকলে এই ফরমটি পূরণ করে জমা দিন। তৈরি হয়ে গেলে উপরের 📥 PDF ডাউনলোড বাটন থেকে ডাউনলোড করতে পারবেন।</p>
     <form class="card form" id="req-form" novalidate>
       <div class="field">
-        <div class="exam-select" role="radiogroup" aria-label="Exam">
-          <label class="exam-option" for="exam-hons-2025">
-            <input type="radio" id="exam-hons-2025" name="exam" value="hons-2025" checked>
-            <span>
-              <span class="t">অনার্স ১ম বর্ষ ২০২৫</span>
-              <span class="d">রেজিস্ট্রেশন দিলেই সাথে সাথে PDF</span>
-            </span>
-          </label>
-          <label class="exam-option" for="exam-hons-2024">
-            <input type="radio" id="exam-hons-2024" name="exam" value="hons-2024">
-            <span>
-              <span class="t">অনার্স ১ম বর্ষ ২০২৪</span>
-              <span class="d">অনুরোধ করলে তৈরি করে দেওয়া হবে</span>
-            </span>
-          </label>
-          <label class="exam-option" for="exam-degree-2025">
-            <input type="radio" id="exam-degree-2025" name="exam" value="degree-2025">
-            <span>
-              <span class="t">ডিগ্রি ১ম বর্ষ ২০২৫</span>
-              <span class="d">অনুরোধ করলে তৈরি করে দেওয়া হবে</span>
-            </span>
-          </label>
+      <div class="exam-swipe" data-exam-swipe="request" role="group" aria-label="পরীক্ষা বেছে নিন — ডানে-বামে সোয়াইপ করুন">
+        <button type="button" class="exam-swipe-btn active" data-exam-value="hons-2025" aria-pressed="true"><span class="t">অনার্স ১ম বর্ষ ২০২৫</span><span class="d">সাথে সাথে PDF</span></button>
+        <button type="button" class="exam-swipe-btn" data-exam-value="hons-2024" aria-pressed="false"><span class="t">অনার্স ১ম বর্ষ ২০২৪</span><span class="d">অনুরোধে তৈরি</span></button>
+        <button type="button" class="exam-swipe-btn" data-exam-value="degree-2025" aria-pressed="false"><span class="t">ডিগ্রি ১ম বর্ষ</span><span class="d">অনুরোধে তৈরি</span></button>
+      </div>
+      <p class="exam-swipe-hint">← ডানে-বামে সোয়াইপ করে পরীক্ষা বেছে নিন →</p>
+        <div class="sr-only" role="radiogroup" aria-label="Exam">
+          <input type="radio" id="exam-hons-2025" name="exam" value="hons-2025" checked>
+          <input type="radio" id="exam-hons-2024" name="exam" value="hons-2024">
+          <input type="radio" id="exam-degree-2025" name="exam" value="degree-2025">
         </div>
         <p class="exam-note" id="exam-note" role="status">অনার্স ১ম বর্ষ ২০২৫ — রেজিস্ট্রেশন দিলেই PDF ডাউনলোড করতে পারবেন।</p>
       </div>
@@ -613,7 +612,7 @@ section[id],form[id]{scroll-margin-top:248px}
         </span>
       </label>
       <a class="btn btn-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener" style="width:100%">❤️ সাপোর্ট করুন</a>
-      <p class="support-knock" style="margin-bottom:14px">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp: 01605550828</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
+      <p class="support-knock" style="margin-bottom:14px">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
 
       <button class="btn btn-gold" type="submit">✍️ অনুরোধ জমা দিন</button>
       <p class="hint" style="text-align:center">সিরিয়াল অনুযায়ী তৈরি হবে — প্রথমে আনুমানিক ২ ঘণ্টা, সময় গেলে আনুমানিক ১ ঘণ্টা দেখাবে।</p>
@@ -735,7 +734,7 @@ section[id],form[id]{scroll-margin-top:248px}
     </ul>
     <button class="btn btn-navy" type="button" id="queue-more" style="width:100%;margin-top:14px">আরও দেখুন</button>
     <a class="btn btn-support phase-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">❤️ সাপোর্ট করুন</a>
-      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp: 01605550828</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
+      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
     <p class="queue-foot">অপেক্ষায় থাকা অনুরোধ সাপোর্ট করলে অগ্রাধিকার পায় — আনুমানিক ১০ মিনিটে তৈরি।<br>গোপনীয়তার জন্য এখানে কারো নাম বা রেজিস্ট্রেশন নম্বর দেখানো হয় না।</p>
   </section>
 
@@ -747,7 +746,7 @@ section[id],form[id]{scroll-margin-top:248px}
       <p><span class="free">সেবাটি সম্পূর্ণ ফ্রি।</span> আপনার সাপোর্টেই এটি চালু থাকে — সার্ভার ও সময়ের খরচ ওঠে।</p>
       <p>সাপোর্টকারীদের অনুরোধ সবার আগে, অগ্রাধিকার দিয়ে তৈরি করা হয়।</p>
       <a class="btn btn-support phase-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">❤️ সাপোর্ট করুন</a>
-      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp: 01605550828</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
+      <p class="support-knock">সাপোর্ট করার পর অনুগ্রহ করে আমাকে নক করুন (<a href="https://wa.me/8801605550828?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%A4%20%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener">WhatsApp</a>) — তাহলে আপনার কাজটা আগে করে দেবো ❤️</p>
     </div>
   </section>
 
@@ -883,32 +882,55 @@ section[id],form[id]{scroll-margin-top:248px}
     }, reduced ? 700 : 3500);
   });
 
-  /* exam choice lives inside the forms: pdf select + request radios stay in sync */
+  /* exam choice: swipeable 3-button selector in BOTH forms, centre = selected, forms stay in sync */
   var pdfExam = document.getElementById('pdf-exam');
-  if (pdfExam) pdfExam.addEventListener('change', function () {
-    var r = document.querySelector('input[name="exam"][value="' + pdfExam.value + '"]');
-    if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
-  });
-  document.querySelectorAll('input[name="exam"]').forEach(function (r) {
-    r.addEventListener('change', function () { if (pdfExam && r.checked) pdfExam.value = r.value; });
-  });
   var notes = {
     'hons-2025': 'অনার্স ১ম বর্ষ ২০২৫ — রেজিস্ট্রেশন দিলেই PDF ডাউনলোড করতে পারবেন।',
     'hons-2024': 'অনার্স ১ম বর্ষ ২০২৪ — অনুরোধ করলে তৈরি করে দেওয়া হবে, সিরিয়াল অনুযায়ী।',
-    'degree-2025': 'ডিগ্রি ১ম বর্ষ ২০২৫ — অনুরোধ করলে তৈরি করে দেওয়া হবে, সিরিয়াল অনুযায়ী।'
+    'degree-2025': 'ডিগ্রি ১ম বর্ষ — অনুরোধ করলে তৈরি করে দেওয়া হবে, সিরিয়াল অনুযায়ী।'
   };
   var examNote = document.getElementById('exam-note');
-  function selectExam(value) {
-    var radio = document.querySelector('input[name="exam"][value="' + value + '"]');
-    if (radio) radio.checked = true;
-    if (examNote && notes[value]) examNote.innerHTML = notes[value];
+  var swipes = Array.prototype.slice.call(document.querySelectorAll('[data-exam-swipe]'));
+  var currentExam = 'hons-2025';
+  function centreBtn(box, btn, smooth) {
+    var left = btn.offsetLeft - (box.clientWidth - btn.offsetWidth) / 2;
+    if (smooth && !reduced && box.scrollTo) box.scrollTo({ left: left, behavior: 'smooth' });
+    else box.scrollLeft = left;
   }
-  document.querySelectorAll('input[name="exam"]').forEach(function (r) {
-    r.addEventListener('change', function () { selectExam(r.value); });
+  function selectExam(value, smooth) {
+    currentExam = value;
+    if (pdfExam) pdfExam.value = value;
+    document.querySelectorAll('input[name="exam"]').forEach(function (r) { r.checked = (r.value === value); });
+    if (examNote && notes[value]) examNote.innerHTML = notes[value];
+    swipes.forEach(function (box) {
+      box.querySelectorAll('.exam-swipe-btn').forEach(function (b) {
+        var on = b.getAttribute('data-exam-value') === value;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) centreBtn(box, b, smooth);
+      });
+    });
+  }
+  swipes.forEach(function (box) {
+    box.querySelectorAll('.exam-swipe-btn').forEach(function (b) {
+      b.addEventListener('click', function () { selectExam(b.getAttribute('data-exam-value'), true); });
+    });
+    var tick = null;
+    box.addEventListener('scroll', function () {
+      if (tick) clearTimeout(tick);
+      tick = setTimeout(function () {
+        var mid = box.scrollLeft + box.clientWidth / 2, best = null, bestDist = 1e9;
+        box.querySelectorAll('.exam-swipe-btn').forEach(function (b) {
+          var d = Math.abs((b.offsetLeft + b.offsetWidth / 2) - mid);
+          if (d < bestDist) { bestDist = d; best = b; }
+        });
+        if (best && best.getAttribute('data-exam-value') !== currentExam) {
+          selectExam(best.getAttribute('data-exam-value'), false);
+        }
+      }, 90);
+    }, { passive: true });
   });
-  document.querySelectorAll('.exam-card[data-exam]').forEach(function (card) {
-    card.addEventListener('click', function () { selectExam(card.getAttribute('data-exam')); });
-  });
+  selectExam('hons-2025', false);
 
   /* animated counters (Bangla digits) */
   var BN = '০১২৩৪৫৬৭৮৯';
