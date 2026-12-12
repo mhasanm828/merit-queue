@@ -432,7 +432,59 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 .sticky-stack.stuck .stat{padding:5px 4px 4px}
 .sticky-stack.stuck .stat-num{font-size:18px}
 .sticky-stack.stuck .live-note{display:none}
-section[id],form[id]{scroll-margin-top:215px}
+section[id],form[id]{scroll-margin-top:248px}
+
+/* sticky gap above notice when stuck */
+.sticky-stack.stuck{padding-top:10px}
+.sticky-stack.stuck .notice{margin-top:0}
+
+/* ---------- DESKTOP (min-width:900px) ---------- */
+@media(min-width:900px){
+  body{font-size:17px}
+  .wrap{max-width:1100px;margin:32px auto;border-radius:28px;overflow:clip;
+    display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .wrap>header,.wrap>.sticky-stack,.wrap>footer{grid-column:1/-1}
+  .wrap>section[aria-labelledby="queue-h"]{grid-column:1/-1}
+  section{padding:30px 32px 10px}
+  .sec-head h2{font-size:1.7rem}
+  .sec-sub{font-size:1.05rem}
+  .card{padding:24px}
+
+  /* hero wide */
+  .hero{padding:44px 48px 38px}
+  .hero h1{font-size:3rem}
+  .hero .sub{font-size:1.4rem}
+  .nu-name{font-size:1.2rem}
+  .regular-line{font-size:1.05rem}
+  .hero-actions{overflow:visible;scroll-snap-type:none;justify-content:center;
+    margin-left:0;margin-right:0;padding-left:0;padding-right:0;padding-bottom:0;gap:16px}
+  .hero-actions .btn{flex:0 1 300px;scroll-snap-align:none}
+  .btn{font-size:1.12rem;min-height:56px}
+  .btn-huge .bt b{font-size:1.18rem}
+
+  /* sticky bar aligned to wrap */
+  .sticky-bar{padding-left:max(24px,calc(50vw - 526px));padding-right:max(24px,calc(50vw - 526px))}
+  .sticky-bar .sb-title{font-size:1.12rem}
+
+  /* notice + stats wide */
+  .notice{margin:22px 32px 0}
+  .stats{margin:24px 32px 6px;gap:14px;padding:0}
+  .stat{padding:16px 8px 14px}
+  .stat-num{font-size:34px}
+  .stat-label{font-size:15px}
+  .sticky-stack.stuck .stat-num{font-size:20px}
+
+  /* queue two columns */
+  .queue{grid-template-columns:1fr 1fr;gap:12px}
+  .qcollege{font-size:1.05rem}
+
+  /* support */
+  .support-card{padding:32px 28px;height:100%}
+  .support-card h2{font-size:1.7rem}
+  .support-card p{max-width:44ch}
+  .modal-card{max-width:480px}
+  footer{padding:36px 32px 38px}
+}
 </style>
 </head>
 <body>
