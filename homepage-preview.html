@@ -598,8 +598,9 @@ section[id],form[id]{scroll-margin-top:248px}
         <p class="pdf-error" id="req-reg-error" role="alert"></p>
       </div>
       <div class="field">
-        <label for="f-wa">WhatsApp নম্বর</label>
-        <input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+        <label for="f-wa">মোবাইল নম্বর (WhatsApp)</label>
+        <input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required aria-describedby="req-phone-error">
+        <p class="pdf-error" id="req-phone-error" role="alert"></p>
       </div>
 
       <label class="support-check" for="f-support">
@@ -866,6 +867,17 @@ section[id],form[id]{scroll-margin-top:248px}
     return '';
   }
 
+  /* Mobile number: required, 11-digit BD mobile (01[3-9]XXXXXXXX); Bangla digits accepted.
+     Real site must re-check server-side. */
+  function validatePhone(value) {
+    var phone = (value || '').replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/[\s-]/g, '');
+    if (phone.indexOf('+880') === 0) phone = '0' + phone.slice(4);
+    else if (phone.indexOf('880') === 0 && phone.length === 13) phone = '0' + phone.slice(3);
+    if (!phone) return 'আপনার মোবাইল নম্বরটি লিখুন — কাজ শেষ হলে এই নম্বরে জানানো হবে।';
+    if (!/^01[3-9][0-9]{8}$/.test(phone)) return 'সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 01XXXXXXXXX)।';
+    return '';
+  }
+
   /* demo form submit -> emotional support card */
   document.getElementById('req-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -875,6 +887,11 @@ section[id],form[id]{scroll-margin-top:248px}
     var msg = validateReg(regEl.value, exam);
     if (msg) { errEl.textContent = msg; errEl.classList.add('show'); regEl.focus(); return; }
     errEl.classList.remove('show');
+    var phoneEl = document.getElementById('f-wa');
+    var phoneErr = document.getElementById('req-phone-error');
+    var phoneMsg = validatePhone(phoneEl.value);
+    if (phoneMsg) { phoneErr.textContent = phoneMsg; phoneErr.classList.add('show'); phoneEl.focus(); return; }
+    phoneErr.classList.remove('show');
     document.getElementById('form-note').classList.add('show');
     openModal('submit-modal');
   });
