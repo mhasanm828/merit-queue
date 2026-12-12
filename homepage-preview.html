@@ -167,10 +167,12 @@ section[id],form[id]{scroll-margin-top:14px}
 .progress-fill{
   height:100%;width:0;border-radius:999px;
   background:linear-gradient(90deg,var(--gold2),var(--gold),#e8c85c);
-  animation:fillBar 3.5s linear forwards;
+  animation:fillBar 15s linear forwards;
 }
 @keyframes fillBar{from{width:0}to{width:100%}}
-@media(prefers-reduced-motion:reduce){.progress-fill{animation-duration:.7s}}
+@media(prefers-reduced-motion:reduce){.progress-fill{animation-duration:15s}}
+.search-countdown{font-family:"Hind Siliguri",sans-serif;font-weight:700;color:var(--navy);font-size:1.05rem;margin:0 0 12px}
+.btn.disabled{opacity:.45;pointer-events:none}
 .pdf-error{display:none;margin:10px 2px 0;color:#b3261e;font-weight:700}
 .pdf-error.show{display:block}
 .q-support{
@@ -804,14 +806,16 @@ section[id],form[id]{scroll-margin-top:248px}
       <h3 id="search-modal-h">আপনার রেজাল্ট খোঁজা হচ্ছে…</h3>
       <p>কাজটা অনেক কঠিন, আপনাদের জন্য অনেক কষ্ট করা লাগতেছে — এই ফাঁকে একটু সাপোর্ট করতে পারেন কিনা দেখেন ❤️</p>
       <div class="progress" aria-hidden="true"><div class="progress-fill" id="search-progress"></div></div>
-      <p class="modal-small">অপেক্ষা করতে না চাইলে <a href="https://hasan.bro.bd/merit-queue/pdf.php">সরাসরি ডাউনলোড পেজে যান →</a></p>
+      <p class="search-countdown" id="search-countdown" role="timer">আরও ১৫ সেকেন্ড অপেক্ষা করুন…</p>
+      <a class="btn btn-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">❤️ সাপোর্ট করুন — অপেক্ষা ছাড়াই পান</a>
+      <p class="modal-small">সাপোর্টকারীদের (যাচাই করা) জন্য অপেক্ষা নেই — সাথে সাথেই ডাউনলোড।</p>
       <button class="modal-dismiss" type="button" data-close>বন্ধ করুন</button>
     </div>
     <div id="found-state" hidden>
       <div class="modal-heart" aria-hidden="true">✅</div>
       <h3>আপনার তালিকা তৈরি আছে ✅</h3>
       <p>নিচের বাটনে চাপ দিলেই আপনার বিভাগের মেধা তালিকার PDF ডাউনলোড হয়ে যাবে।</p>
-      <a class="btn btn-gold" href="https://hasan.bro.bd/merit-queue/pdf.php">📥 PDF ডাউনলোড করুন</a>
+      <a class="btn btn-gold disabled" id="pdf-download-btn" aria-disabled="true" href="https://hasan.bro.bd/merit-queue/pdf.php">📥 PDF ডাউনলোড করুন</a>
       <button class="modal-dismiss" type="button" data-close>পরে করবো</button>
       <p class="modal-small">তালিকা এখনো তৈরি না থাকলে <a href="#req-form">✍️ নতুন অনুরোধ করুন</a> — সিরিয়াল অনুযায়ী তৈরি করে দেওয়া হবে।</p>
     </div>
@@ -839,7 +843,7 @@ section[id],form[id]{scroll-margin-top:248px}
   }
   function closeModal(m) {
     m.classList.remove('open');
-    if (m.id === 'search-modal' && searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+    if (m.id === 'search-modal') { if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; } if (window.__searchCountdown) { clearInterval(window.__searchCountdown); window.__searchCountdown = null; } }
   }
   document.querySelectorAll('.modal').forEach(function (m) {
     m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
@@ -907,31 +911,44 @@ section[id],form[id]{scroll-margin-top:248px}
     openModal('submit-modal');
   });
 
-  /* search -> searching popup, then reveal download */
+  /* PDF search: minimum 15s emotional-support popup/countdown before download enables.
+     Hasan-confirmed supporters (support flag) get instant download. */
   document.getElementById('pdf-search-btn').addEventListener('click', function () {
     var reg = document.getElementById('pdf-reg');
     var err = document.getElementById('pdf-error');
     var msg = validateReg(reg.value, document.getElementById('pdf-exam').value);
-    if (msg) {
-      err.textContent = msg;
-      err.classList.add('show');
-      showErrorPopup(msg);
-      return;
-    }
+    if (msg) { err.textContent = msg; err.classList.add('show'); showErrorPopup(msg); return; }
     err.classList.remove('show');
-    document.getElementById('searching-state').hidden = false;
-    document.getElementById('found-state').hidden = true;
-    var bar = document.getElementById('search-progress');
-    bar.style.animation = 'none';
-    void bar.offsetWidth;
-    bar.style.animation = '';
-    openModal('search-modal');
-    searchTimer = setTimeout(function () {
-      document.getElementById('searching-state').hidden = true;
-      document.getElementById('found-state').hidden = false;
-      var dl = document.querySelector('#found-state .btn');
-      if (dl) dl.focus();
-    }, reduced ? 700 : 3500);
+    var regNum = reg.value.replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g, '');
+    function startSearch(isSupporter) {
+      var dl = document.getElementById('pdf-download-btn');
+      dl.href = 'https://hasan.bro.bd/merit-queue/pdf.php?reg=' + encodeURIComponent(regNum);
+      if (isSupporter) { /* instant for confirmed supporters */
+        document.getElementById('searching-state').hidden = true;
+        document.getElementById('found-state').hidden = false;
+        dl.classList.remove('disabled'); dl.removeAttribute('aria-disabled');
+        openModal('search-modal'); dl.focus(); return;
+      }
+      document.getElementById('searching-state').hidden = false;
+      document.getElementById('found-state').hidden = true;
+      dl.classList.add('disabled'); dl.setAttribute('aria-disabled', 'true');
+      var bar = document.getElementById('search-progress');
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      var cd = document.getElementById('search-countdown');
+      var left = 15;
+      cd.textContent = 'আরও ' + bnNum(left) + ' সেকেন্ড অপেক্ষা করুন…';
+      openModal('search-modal');
+      if (window.__searchCountdown) clearInterval(window.__searchCountdown);
+      window.__searchCountdown = setInterval(function () {
+        left--;
+        if (left > 0) { cd.textContent = 'আরও ' + bnNum(left) + ' সেকেন্ড অপেক্ষা করুন…'; return; }
+        clearInterval(window.__searchCountdown); window.__searchCountdown = null;
+        document.getElementById('searching-state').hidden = true;
+        document.getElementById('found-state').hidden = false;
+        dl.classList.remove('disabled'); dl.removeAttribute('aria-disabled'); dl.focus();
+      }, 1000);
+    }
+    var sup = document.getElementById('f-support'); startSearch(!!(sup && sup.checked) || localStorage.getItem('mq_supporter') === '1'); /* demo: live site checks Hasan-confirmed support flag server-side */
   });
 
   /* exam choice: swipeable 3-button selector in BOTH forms, centre = selected, forms stay in sync */
