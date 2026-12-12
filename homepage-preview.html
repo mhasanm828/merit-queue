@@ -167,11 +167,8 @@ section[id],form[id]{scroll-margin-top:14px}
 .progress-fill{
   height:100%;width:0;border-radius:999px;
   background:linear-gradient(90deg,var(--gold2),var(--gold),#e8c85c);
-  animation:fillBar 15s linear forwards;
 }
-@keyframes fillBar{from{width:0}to{width:100%}}
-@media(prefers-reduced-motion:reduce){.progress-fill{animation-duration:15s}}
-.search-countdown{font-family:"Hind Siliguri",sans-serif;font-weight:700;color:var(--navy);font-size:1.05rem;margin:0 0 12px}
+.search-wait{font-family:"Hind Siliguri",sans-serif;font-weight:700;color:var(--navy);font-size:1.05rem;margin:0 0 12px}
 .btn.disabled{opacity:.45;pointer-events:none}
 .pdf-error{display:none;margin:10px 2px 0;color:#b3261e;font-weight:700}
 .pdf-error.show{display:block}
@@ -609,13 +606,13 @@ section[id],form[id]{scroll-margin-top:248px}
       <label class="support-check" for="f-support">
         <input id="f-support" type="checkbox">
         <span>
-          <span class="t">আমি সাপোর্ট করে আগে পেতে চাই</span>
-          <span class="d">সাপোর্টকারীদের অনুরোধ অগ্রাধিকার পায় — আনুমানিক ১০ মিনিটে তৈরি।</span>
+          <span class="t">আমি সাপোর্ট করেছি / করতে চাই</span>
+          <span class="d">সাপোর্ট করে WhatsApp-এ জানান — যাচাই হয়ে গেলে অপেক্ষা ছাড়াই সাথে সাথে পাবেন। শুধু টিক দিলেই হবে না।</span>
         </span>
       </label>
 
       <button class="btn btn-gold" type="submit">✍️ অনুরোধ জমা দিন</button>
-      <p class="hint" style="text-align:center">সিরিয়াল অনুযায়ী তৈরি হবে — প্রথমে আনুমানিক ২ ঘণ্টা, সময় গেলে আনুমানিক ১ ঘণ্টা দেখাবে।</p>
+      <p class="hint" style="text-align:center">সিরিয়াল অনুযায়ী তৈরি হবে — কমপক্ষে ১৫ মিনিট অপেক্ষা করতে হবে, তালিকা তৈরি থাকলেও। সাপোর্ট যাচাই হলে সাথে সাথে।</p>
       <div class="form-note" id="form-note" role="status">
         এটি একটি ডেমো ডিজাইন — এখানে অনুরোধ জমা হবে না। আসল ফরমটি আছে
         <a href="https://hasan.bro.bd/merit-queue/">hasan.bro.bd/merit-queue</a>-এ।
@@ -733,7 +730,7 @@ section[id],form[id]{scroll-margin-top:248px}
       </li>
     </ul>
     <button class="btn btn-navy" type="button" id="queue-more" style="width:100%;margin-top:14px">আরও দেখুন</button>
-    <p class="queue-foot">অপেক্ষায় থাকা অনুরোধ সাপোর্ট করলে অগ্রাধিকার পায় — আনুমানিক ১০ মিনিটে তৈরি।<br>গোপনীয়তার জন্য এখানে কারো নাম বা রেজিস্ট্রেশন নম্বর দেখানো হয় না।</p>
+    <p class="queue-foot">প্রতিটি নতুন অনুরোধ কমপক্ষে ১৫ মিনিট অপেক্ষায় থাকে। সাপোর্ট যাচাই হয়ে গেলে সাথে সাথেই সম্পন্ন।<br>গোপনীয়তার জন্য এখানে কারো নাম বা রেজিস্ট্রেশন নম্বর দেখানো হয় না।</p>
   </section>
 
 
@@ -772,6 +769,7 @@ section[id],form[id]{scroll-margin-top:248px}
     <span class="demo-tag">Design A — ডেমো (নমুনা তথ্য)</span>
     <!-- Demo number only. On the real site, count visits per day (Asia/Dhaka) server-side and show today's total here. -->
     <div class="visits">আজকের ভিজিট: ১,২৩৪ বার · মোট ভিজিট: ১২,৩৪৫ বার</div>
+    <div class="visits" style="margin-top:4px">আপনার IP: 103.XXX.XXX.XXX (ডেমো) · <span id="dhaka-clock"></span></div>
   </footer>
 
 </div>
@@ -789,10 +787,10 @@ section[id],form[id]{scroll-margin-top:248px}
   <div class="modal-card">
     <div class="modal-heart" aria-hidden="true">❤️</div>
     <h3 id="submit-modal-h">আপনার অনুরোধ পেয়েছি</h3>
-    <p>ধন্যবাদ! আপনার অনুরোধ জমা হয়েছে। তালিকা তৈরি হয়ে গেলে নিচের লিংকে গিয়ে ডাউনলোড করতে পারবেন।</p>
+    <p>ধন্যবাদ! আপনার অনুরোধ জমা হয়েছে। কমপক্ষে ১৫ মিনিট অপেক্ষা করুন — তালিকা তৈরি থাকলেও এই সময়ের আগে সম্পন্ন দেখাবে না। তারপর নিচের লিংকে গিয়ে ডাউনলোড করতে পারবেন। সাপোর্ট যাচাই হয়ে গেলে সাথে সাথেই পাবেন।</p>
     <a class="btn btn-gold" href="https://hasan.bro.bd/merit-queue/pdf.php">📥 এখানে গিয়ে ডাউনলোড করতে পারবেন</a>
     <p>এই কাজটা অনেক কঠিন আর সময়সাপেক্ষ — আপনাদের জন্যই কষ্ট করে যাচ্ছি। সম্ভব হলে একটু সাপোর্ট করবেন? আপনার সাপোর্টেই এই সেবা সবার জন্য চালু থাকবে।</p>
-    <span class="priority">সাপোর্টকারীদের অনুরোধ অগ্রাধিকার পায় — আনুমানিক ১০ মিনিটে তৈরি</span>
+    <span class="priority">সাপোর্ট যাচাই হয়ে গেলে অপেক্ষা ছাড়াই সাথে সাথে সম্পন্ন</span>
     <button class="modal-dismiss" type="button" data-close>পরে করবো</button>
     <p class="modal-small">সাপোর্ট না করলেও অনুরোধ সিরিয়াল অনুযায়ী তৈরি হবে — চিন্তা নেই।</p>
   </div>
@@ -802,13 +800,12 @@ section[id],form[id]{scroll-margin-top:248px}
 <div class="modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-h">
   <div class="modal-card">
     <div id="searching-state">
-      <div class="spinner" aria-hidden="true"></div>
-      <h3 id="search-modal-h">আপনার রেজাল্ট খোঁজা হচ্ছে…</h3>
+      <div class="modal-heart" aria-hidden="true">⏳</div>
+      <h3 id="search-modal-h">আপনার অনুরোধ অপেক্ষায় আছে</h3>
       <p>কাজটা অনেক কঠিন, আপনাদের জন্য অনেক কষ্ট করা লাগতেছে — এই ফাঁকে একটু সাপোর্ট করতে পারেন কিনা দেখেন ❤️</p>
-      <div class="progress" aria-hidden="true"><div class="progress-fill" id="search-progress"></div></div>
-      <p class="search-countdown" id="search-countdown" role="timer">আরও ১৫ সেকেন্ড অপেক্ষা করুন…</p>
+      <p class="search-wait" id="search-wait">কমপক্ষে ১৫ মিনিট অপেক্ষা করতে হবে।</p>
       <a class="btn btn-support" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">❤️ সাপোর্ট করুন — অপেক্ষা ছাড়াই পান</a>
-      <p class="modal-small">সাপোর্টকারীদের (যাচাই করা) জন্য অপেক্ষা নেই — সাথে সাথেই ডাউনলোড।</p>
+      <p class="modal-small">সাপোর্ট করে WhatsApp-এ জানালে যাচাইয়ের পর অপেক্ষা ছাড়াই সাথে সাথেই ডাউনলোড।</p>
       <button class="modal-dismiss" type="button" data-close>বন্ধ করুন</button>
     </div>
     <div id="found-state" hidden>
@@ -843,7 +840,7 @@ section[id],form[id]{scroll-margin-top:248px}
   }
   function closeModal(m) {
     m.classList.remove('open');
-    if (m.id === 'search-modal') { if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; } if (window.__searchCountdown) { clearInterval(window.__searchCountdown); window.__searchCountdown = null; } }
+    if (m.id === 'search-modal' && searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
   }
   document.querySelectorAll('.modal').forEach(function (m) {
     m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
@@ -911,8 +908,10 @@ section[id],form[id]{scroll-margin-top:248px}
     openModal('submit-modal');
   });
 
-  /* PDF search: minimum 15s emotional-support popup/countdown before download enables.
-     Hasan-confirmed supporters (support flag) get instant download. */
+  /* PDF search rule: a new request waits minimum 15 MINUTES (even if the PDF
+     already exists) before it shows সম্পন্ন / download opens. Only a supporter
+     whose payment Hasan has confirmed gets it instantly. Ticking the support
+     checkbox alone does nothing. Demo shows the waiting state. */
   document.getElementById('pdf-search-btn').addEventListener('click', function () {
     var reg = document.getElementById('pdf-reg');
     var err = document.getElementById('pdf-error');
@@ -920,35 +919,14 @@ section[id],form[id]{scroll-margin-top:248px}
     if (msg) { err.textContent = msg; err.classList.add('show'); showErrorPopup(msg); return; }
     err.classList.remove('show');
     var regNum = reg.value.replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g, '');
-    function startSearch(isSupporter) {
-      var dl = document.getElementById('pdf-download-btn');
-      dl.href = 'https://hasan.bro.bd/merit-queue/pdf.php?reg=' + encodeURIComponent(regNum);
-      if (isSupporter) { /* instant for confirmed supporters */
-        document.getElementById('searching-state').hidden = true;
-        document.getElementById('found-state').hidden = false;
-        dl.classList.remove('disabled'); dl.removeAttribute('aria-disabled');
-        openModal('search-modal'); dl.focus(); return;
-      }
-      document.getElementById('searching-state').hidden = false;
-      document.getElementById('found-state').hidden = true;
-      dl.classList.add('disabled'); dl.setAttribute('aria-disabled', 'true');
-      var bar = document.getElementById('search-progress');
-      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-      var cd = document.getElementById('search-countdown');
-      var left = 15;
-      cd.textContent = 'আরও ' + bnNum(left) + ' সেকেন্ড অপেক্ষা করুন…';
-      openModal('search-modal');
-      if (window.__searchCountdown) clearInterval(window.__searchCountdown);
-      window.__searchCountdown = setInterval(function () {
-        left--;
-        if (left > 0) { cd.textContent = 'আরও ' + bnNum(left) + ' সেকেন্ড অপেক্ষা করুন…'; return; }
-        clearInterval(window.__searchCountdown); window.__searchCountdown = null;
-        document.getElementById('searching-state').hidden = true;
-        document.getElementById('found-state').hidden = false;
-        dl.classList.remove('disabled'); dl.removeAttribute('aria-disabled'); dl.focus();
-      }, 1000);
-    }
-    var sup = document.getElementById('f-support'); startSearch(!!(sup && sup.checked) || localStorage.getItem('mq_supporter') === '1'); /* demo: live site checks Hasan-confirmed support flag server-side */
+    var dl = document.getElementById('pdf-download-btn');
+    dl.href = 'https://hasan.bro.bd/merit-queue/pdf.php?reg=' + encodeURIComponent(regNum);
+    dl.classList.add('disabled'); dl.setAttribute('aria-disabled', 'true');
+    document.getElementById('searching-state').hidden = false;
+    document.getElementById('found-state').hidden = true;
+    document.getElementById('search-wait').textContent =
+      'অনুরোধের পর কমপক্ষে ১৫ মিনিট অপেক্ষা করতে হবে — তালিকা তৈরি থাকলেও। সাপোর্ট যাচাই হয়ে গেলে সাথে সাথেই ডাউনলোড খুলবে। (ডেমো)';
+    openModal('search-modal');
   });
 
   /* exam choice: swipeable 3-button selector in BOTH forms, centre = selected, forms stay in sync */
@@ -1069,13 +1047,28 @@ window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAni
   <div class="modal-card">
     <div class="modal-heart" aria-hidden="true">🎓</div>
     <h3 id="welcome-h">কিভাবে কাজ করে?</h3>
-    <p style="text-align:left">১) রেজিস্ট্রেশন নম্বর দিয়ে PDF খুঁজুন — থাকলে সাথে সাথে ডাউনলোড করুন।<br>২) না থাকলে নতুন অনুরোধ করুন।<br>৩) তৈরি হলে এখান থেকেই ডাউনলোড করতে পারবেন। সাপোর্ট করলে ১০ মিনিটে অগ্রাধিকার পাবেন ❤️</p>
+    <p style="text-align:left">১) রেজিস্ট্রেশন নম্বর দিয়ে PDF খুঁজুন।<br>২) না থাকলে নতুন অনুরোধ করুন — তালিকা তৈরি থাকলেও কমপক্ষে ১৫ মিনিট অপেক্ষা করতে হবে।<br>৩) সময় হলে এখান থেকেই ডাউনলোড করতে পারবেন। সাপোর্ট যাচাই হয়ে গেলে সাথে সাথেই পাবেন ❤️</p>
     <button class="btn" id="welcome-close" type="button">বুঝেছি, শুরু করি</button>
   </div>
 </div>
 <script>
 (function(){try{if(!localStorage.getItem('mq_welcomed')){var m=document.getElementById('welcome-modal');m.classList.add('open');
 document.getElementById('welcome-close').addEventListener('click',function(){m.classList.remove('open');localStorage.setItem('mq_welcomed','1');});}}catch(e){}})();
+</script>
+
+<script>
+/* footer live clock (Asia/Dhaka) */
+(function(){var el=document.getElementById('dhaka-clock');if(!el)return;
+var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});};
+var days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+var months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function tick(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'numeric',month:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(new Date());
+var g={};p.forEach(function(x){g[x.type]=x.value;});
+var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g.weekday);
+var ap=(g.dayPeriod||'').toUpperCase()==='AM'?'সকাল':'বিকাল';
+el.textContent=days[wd]+', '+bn(g.day)+' '+months[parseInt(g.month,10)-1]+' '+bn(g.year)+' · '+ap+' '+bn(g.hour)+':'+bn(g.minute)+':'+bn(g.second)+' (ঢাকা)';
+}catch(e){}}
+tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
