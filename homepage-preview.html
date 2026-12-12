@@ -57,7 +57,9 @@ a{color:inherit}
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
   font-size:.92rem;color:#eef3fb;
 }
-.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;text-align:center}
+.hero-actions{display:flex;gap:10px;margin-top:20px;text-align:center;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+.hero-actions::-webkit-scrollbar{display:none}
+.hero-actions .btn{flex:0 0 58%;scroll-snap-align:start}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
   padding:12px 14px;border-radius:14px;font-weight:700;font-size:1.05rem;
@@ -403,7 +405,6 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 }
 @media(max-width:360px){
   .hero h1{font-size:2rem}
-  .hero-actions{grid-template-columns:1fr 1fr}
   .stat b{font-size:1.28rem}
   .sl{width:44px;height:44px;font-size:.92rem}
   .exam-grid{gap:8px}
@@ -424,6 +425,14 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 .sticky-bar .sb-title{font-weight:800;font-size:1.02rem;line-height:1.25;flex:1;min-width:0}
 .sticky-bar .sb-title small{display:block;font-weight:600;font-size:.72rem;color:#d8c27a}
 .sticky-bar .sb-support{flex:0 0 auto;background:#d4af37;color:#0F2949;font-weight:800;font-size:.85rem;text-decoration:none;padding:8px 12px;border-radius:10px}
+.sticky-stack{position:sticky;top:52px;z-index:40;background:var(--cream);padding-bottom:2px}
+.sticky-stack.stuck{box-shadow:0 8px 18px rgba(10,31,61,.14)}
+.sticky-stack.stuck .notice{margin-top:8px}
+.sticky-stack.stuck .stats{margin-top:10px}
+.sticky-stack.stuck .stat{padding:5px 4px 4px}
+.sticky-stack.stuck .stat-num{font-size:18px}
+.sticky-stack.stuck .live-note{display:none}
+section[id],form[id]{scroll-margin-top:215px}
 </style>
 </head>
 <body>
@@ -446,9 +455,14 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
         <span class="ico" aria-hidden="true">✍️</span>
         <span class="bt"><b>নতুন অনুরোধ</b></span>
       </a>
+      <a class="btn btn-support btn-huge" href="https://www.supportkori.com/mhasanm828" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">❤️</span>
+        <span class="bt"><b>সাপোর্ট করুন</b></span>
+      </a>
     </div>
   </header>
 
+  <div class="sticky-stack">
   <!-- NOTICE -->
   <div class="notice" role="note">
     <span class="notice-label">নোটিশ</span>
@@ -464,6 +478,7 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
     <div class="stat"><span class="stat-num" data-count="0">০</span><span class="stat-label">অপেক্ষায়</span></div>
   </section>
   <p class="live-note">পরিসংখ্যান প্রতি ৩০ সেকেন্ডে স্বয়ংক্রিয়ভাবে হালনাগাদ হয়।</p>
+  </div><!-- /sticky-stack -->
 
   <!-- PDF SEARCH -->
   <section id="pdf-search" aria-labelledby="pdf-h">
@@ -900,6 +915,7 @@ footer .visits{margin-top:14px;font-size:.78rem;color:#8fa3c4}
 
 <script>
 (function(){var bar=document.querySelector('.sticky-bar'),hero=document.querySelector('header.hero');if(!bar||!hero)return;if('IntersectionObserver' in window){new IntersectionObserver(function(e){bar.classList.toggle('show',!e[0].isIntersecting);},{threshold:0}).observe(hero);}else{window.addEventListener('scroll',function(){bar.classList.toggle('show',window.scrollY>hero.offsetHeight);},{passive:true});}})();
+(function(){var st=document.querySelector('.sticky-stack');if(!st)return;function f(){st.classList.toggle('stuck',st.getBoundingClientRect().top<=53);}window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
