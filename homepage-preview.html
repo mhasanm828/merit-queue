@@ -595,6 +595,7 @@ section[id],form[id]{scroll-margin-top:248px}
       <div class="field">
         <label for="f-reg">রেজিস্ট্রেশন নম্বর</label>
         <input id="f-reg" type="tel" inputmode="numeric" autocomplete="off" placeholder="আপনার রেজিস্ট্রেশন নম্বর" required>
+        <p class="pdf-error" id="req-reg-error" role="alert"></p>
       </div>
       <div class="field">
         <label for="f-wa">WhatsApp নম্বর</label>
@@ -849,9 +850,31 @@ section[id],form[id]{scroll-margin-top:248px}
     }
   });
 
+  /* Registration verification (demo JS; real site must re-check server-side against NU like old site).
+     Prefix = session(2) + type(1): Honours 2025 -> 242, Honours 2024 -> 232, Degree -> 241. */
+  var REG_RULES = {
+    'hons-2025': { prefix: '242', label: 'অনার্স ১ম বর্ষ ২০২৫', bn: '২৪২' },
+    'hons-2024': { prefix: '232', label: 'অনার্স ১ম বর্ষ ২০২৪', bn: '২৩২' },
+    'degree-2025': { prefix: '241', label: 'ডিগ্রি ১ম বর্ষ', bn: '২৪১' }
+  };
+  function validateReg(value, exam) {
+    var reg = (value || '').replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g, '');
+    var rule = REG_RULES[exam] || REG_RULES['hons-2025'];
+    if (!reg) return 'আগে আপনার রেজিস্ট্রেশন নম্বরটি লিখুন।';
+    if (!/^[0-9]{11}$/.test(reg)) return 'রেজিস্ট্রেশন নম্বর ১১ সংখ্যার হতে হবে (শুধু সংখ্যা)। নম্বরটি ঠিক করে আবার লিখুন।';
+    if (reg.indexOf(rule.prefix) !== 0) return 'এই রেজিস্ট্রেশন নম্বরটি ' + rule.label + '-এর নয় — এই পরীক্ষার নম্বর ' + rule.bn + ' দিয়ে শুরু হয়। সঠিক পরীক্ষা বেছে নিন অথবা নম্বরটি ঠিক করুন।';
+    return '';
+  }
+
   /* demo form submit -> emotional support card */
   document.getElementById('req-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    var regEl = document.getElementById('f-reg');
+    var errEl = document.getElementById('req-reg-error');
+    var exam = document.getElementById('pdf-exam').value;
+    var msg = validateReg(regEl.value, exam);
+    if (msg) { errEl.textContent = msg; errEl.classList.add('show'); regEl.focus(); return; }
+    errEl.classList.remove('show');
     document.getElementById('form-note').classList.add('show');
     openModal('submit-modal');
   });
@@ -860,7 +883,9 @@ section[id],form[id]{scroll-margin-top:248px}
   document.getElementById('pdf-search-btn').addEventListener('click', function () {
     var reg = document.getElementById('pdf-reg');
     var err = document.getElementById('pdf-error');
-    if (!reg.value.trim()) {
+    var msg = validateReg(reg.value, document.getElementById('pdf-exam').value);
+    if (msg) {
+      err.textContent = msg;
       err.classList.add('show');
       reg.focus();
       return;
